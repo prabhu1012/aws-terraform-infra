@@ -1,0 +1,33 @@
+name: Terraform CI
+
+on:                                   # KAB chale
+  pull_request:                       # jab PR bane ya update ho
+    branches: [main]
+
+permissions:
+  contents: read                      # code sirf padh sake
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest            # GitHub ka computer
+    defaults:
+      run:
+        working-directory: envs/dev   # commands is folder mein chalein
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5     # repo ka code lao
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+
+      - name: Check format
+        run: terraform fmt -check -recursive ../..
+
+      - name: Init
+        run: terraform init -backend=false   # S3 se mat judo, login nahi chahiye
+
+      - name: Validate
+        run: terraform validate
