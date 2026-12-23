@@ -14,3 +14,11 @@ module "security_group" {
   name   = "dev"
   vpc_id = module.vpc.vpc_id # VPC module ka output yahan input bana
 }
+
+module "ec2" {
+  source = "../../modules/ec2"
+
+  name              = "dev"
+  subnet_id         = module.vpc.public_subnet_ids[0] # pehla public subnet
+  security_group_id = module.security_group.web_sg_id # hamara guard
+}
